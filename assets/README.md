@@ -1,0 +1,1 @@
+Les polices Quantico, Black Ops One, Limelight et Noto Sans Arabic sont chargées depuis Google Fonts. Des polices système de secours sont définies pour la consultation hors ligne. Aucun fichier de police tiers n’est redistribué dans ce projet.
