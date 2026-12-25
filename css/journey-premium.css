@@ -1,0 +1,23 @@
+/* Timeline: one focused item while scrolling; other items stay softly defocused */
+.journey-container{max-width:940px}
+.journey-section+.journey-section{margin-top:86px}
+.journey-heading{margin-bottom:26px}
+.journey-heading .section-title{font-size:clamp(1.7rem,3vw,2.4rem);margin:0}
+.timeline-focus-stack{position:relative;display:grid;gap:24px;padding-inline-start:24px}
+.timeline-focus-stack:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:7px;width:1px;background:linear-gradient(var(--accent),var(--border) 72%,transparent)}
+.timeline-item{position:relative;padding:0;opacity:.53;filter:blur(1.35px);transform:scale(.986);transition:opacity .5s,filter .5s,transform .55s}
+.timeline-item.is-focus{opacity:1;filter:blur(0);transform:scale(1)}
+.timeline-rail-dot{position:absolute;top:28px;inset-inline-start:-23px;width:14px;height:14px;background:var(--accent);border:3px solid var(--bg);border-radius:50%;box-shadow:0 0 0 4px rgba(230,96,0,.13);z-index:3}
+.timeline-item.is-focus .timeline-rail-dot{box-shadow:0 0 0 6px rgba(230,96,0,.13),0 0 18px rgba(230,96,0,.35)}
+.timeline-card{position:relative;min-height:220px;padding:0;overflow:hidden;isolation:isolate}
+.timeline-backdrop{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.20;filter:saturate(.68);transition:opacity .4s,transform .7s}
+.timeline-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 88%,transparent) 57%,color-mix(in srgb,var(--surface) 65%,transparent) 100%)}
+.timeline-item.is-focus .timeline-backdrop{opacity:.34;transform:scale(1.04)}
+.timeline-card-content{padding:26px 30px;max-width:740px}
+.timeline-date{display:inline-block;color:var(--accent);font-size:.73rem;font-weight:700;margin-bottom:7px}
+.timeline-card h3{font-size:1.16rem;margin:0 0 5px}.timeline-place{font-size:.77rem;color:var(--muted)}.timeline-card p{color:var(--muted);font-size:.84rem;max-width:620px;margin:11px 0 0}
+.timeline-index{position:absolute;top:22px;inset-inline-end:25px;font:1.7rem var(--display);color:var(--accent);opacity:.26}
+.journey-note{margin-top:32px}
+
+.timeline-card{transition:transform .35s,border-color .35s,box-shadow .35s}
+.timeline-item.is-focus .timeline-card{border-color:color-mix(in srgb,var(--accent) 48%,var(--border));box-shadow:0 19px 42px rgba(0,0,0,.13),0 0 0 1px rgba(230,96,0,.08)}

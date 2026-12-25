@@ -1,0 +1,101 @@
+/* Smooth pointer-to-hand morph. The hand's index-finger tip stays aligned to the actual pointer. */
+.ml-cursor-layer{
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .18s ease;
+  contain:layout style;
+}
+.ml-cursor-layer.is-active{opacity:1}
+
+.ml-cursor-dot,
+.ml-cursor-ring{
+  position:fixed;
+  left:0;
+  top:0;
+  display:block;
+  border-radius:50%;
+  pointer-events:none;
+  will-change:transform,opacity;
+  transform:translate3d(-120px,-120px,0) translate(-50%,-50%);
+  transition:opacity .26s cubic-bezier(.22,.72,.22,1);
+}
+.ml-cursor-dot{
+  width:6px;
+  height:6px;
+  background:var(--accent,#e66000);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#e66000) 18%,transparent),0 0 8px color-mix(in srgb,var(--accent,#e66000) 42%,transparent);
+  z-index:2;
+}
+.ml-cursor-ring{
+  width:30px;
+  height:30px;
+  border:1.35px solid color-mix(in srgb,var(--accent,#e66000) 82%,transparent);
+  background:color-mix(in srgb,var(--accent,#e66000) 3%,transparent);
+  box-shadow:0 2px 8px rgba(0,0,0,.13),0 0 8px color-mix(in srgb,var(--accent,#e66000) 14%,transparent);
+  z-index:1;
+}
+
+/* Separate positioning from shape animation: pointer movement stays precise,
+   while opacity/scale/rotation animate independently over 300 ms. */
+.ml-cursor-hand-wrap{
+  position:fixed;
+  left:0;
+  top:0;
+  width:29px;
+  height:33px;
+  display:block;
+  opacity:0;
+  pointer-events:none;
+  overflow:visible;
+  will-change:transform,opacity;
+  transition:opacity .28s cubic-bezier(.22,.72,.22,1);
+  z-index:3;
+}
+.ml-cursor-hand{
+  position:absolute;
+  left:0;
+  top:0;
+  width:29px;
+  height:33px;
+  display:block;
+  overflow:visible;
+  transform:scale(.78) rotate(-9deg) translateY(2px);
+  transform-origin:38% 6.5%;
+  fill:var(--accent,#e66000);
+  stroke:var(--bg,#121824);
+  stroke-width:1.35;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.2)) drop-shadow(0 0 3px color-mix(in srgb,var(--accent,#e66000) 24%,transparent));
+  transition:transform .34s cubic-bezier(.2,.78,.2,1),filter .28s ease;
+}
+.ml-cursor-hand-detail{
+  fill:none;
+  stroke:color-mix(in srgb,var(--bg,#121824) 62%,transparent);
+  stroke-width:.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* Cross-fade the ring into the hand while retaining a common pointer hotspot. */
+.ml-cursor-layer.is-hover .ml-cursor-dot,
+.ml-cursor-layer.is-hover .ml-cursor-ring{opacity:0}
+.ml-cursor-layer.is-hover .ml-cursor-hand-wrap{opacity:1}
+.ml-cursor-layer.is-hover .ml-cursor-hand{transform:scale(1) rotate(0deg) translateY(0)}
+.ml-cursor-layer.is-down .ml-cursor-hand{transform:scale(.93) rotate(0deg) translateY(1px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ml-cursor-layer.is-down .ml-cursor-ring{background:color-mix(in srgb,var(--accent,#e66000) 18%,transparent)}
+
+html[data-theme="light"] .ml-cursor-hand{stroke:#f4f7fa}
+html[data-theme="dark"] .ml-cursor-hand{stroke:#121824}
+html.ml-cursor-active,
+html.ml-cursor-active body,
+html.ml-cursor-active body *{cursor:none!important}
+html.ml-cursor-active.ml-cursor-text input,
+html.ml-cursor-active.ml-cursor-text textarea,
+html.ml-cursor-active.ml-cursor-text [contenteditable="true"]{cursor:text!important}
+
+@media(prefers-reduced-motion:reduce){
+  .ml-cursor-layer,.ml-cursor-dot,.ml-cursor-ring,.ml-cursor-hand-wrap,.ml-cursor-hand{transition-duration:.12s!important}
+}

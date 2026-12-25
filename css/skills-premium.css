@@ -1,0 +1,56 @@
+/* Skill categories / cards */
+.skill-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.skill-panel{position:relative;padding:25px;isolation:isolate;overflow:hidden;min-width:0}
+.skill-panel:before{content:"";position:absolute;inset:auto -65px -92px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--soft-glow),transparent 70%);z-index:-1;pointer-events:none;animation:skill-orb 12s ease-in-out infinite alternate}
+@keyframes skill-orb{to{transform:translate(-22px,-18px) scale(1.2);opacity:.55}}
+.skill-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.skill-panel-heading h3{font-size:1.12rem;margin:2px 0 6px;line-height:1.35}
+.skill-panel-heading p{font-size:.78rem;color:var(--muted);margin:0;max-width:540px}
+.skill-group-index{font-size:.66rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.skill-panel-mark{flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(230,96,0,.24);border-radius:14px;display:grid;place-items:center;color:var(--accent);background:rgba(230,96,0,.065);font-size:1.1rem}
+.skill-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.skill-tech-card,.tool-card{appearance:none;width:100%;min-width:0;text-align:start;color:var(--text);font:inherit;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:15px;background:linear-gradient(140deg,var(--surface),color-mix(in srgb,var(--surface) 76%,var(--bg)));padding:13px 13px 14px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.055);transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s,background .3s;animation:skill-card-glow 9s ease-in-out infinite}
+.skill-tech-card:nth-child(2n),.tool-card:nth-child(2n){animation-delay:-3s}
+.skill-tech-card:before,.tool-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 5% 0%,rgba(230,96,0,.095),transparent 62%);opacity:.65;transition:opacity .3s;pointer-events:none}
+@keyframes skill-card-glow{0%,100%{border-color:var(--border);box-shadow:0 8px 20px rgba(0,0,0,.045)}50%{border-color:rgba(230,96,0,.22);box-shadow:0 11px 25px rgba(230,96,0,.055)}}
+.skill-tech-card:hover,.tool-card:hover,.skill-tech-card:focus-visible,.tool-card:focus-visible{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px) scale(1.012);border-color:var(--accent);box-shadow:0 16px 30px rgba(0,0,0,.12),0 0 0 3px rgba(230,96,0,.065);outline:none}
+.skill-tech-card:active,.tool-card:active{transform:translateY(-1px) scale(.985)}
+.skill-card-head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:42px;margin-bottom:12px}
+.skill-card-head strong,.tool-card strong{font-size:.76rem;line-height:1.35;overflow-wrap:anywhere}
+.skill-logo-box{width:42px;height:42px;flex:0 0 42px;padding:3px;border-radius:12px;background:transparent;border:0;display:grid;place-items:center;box-shadow:none}
+.skill-card-logo{width:100%;height:100%;object-fit:contain}
+.skill-logo-fallback{font-size:.76rem;font-weight:800;color:#263449}
+.skill-meter{height:12px;position:relative;display:block;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--bg) 86%,#9aa9bb);box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.skill-meter-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px rgba(230,96,0,.25);transition:width 1.25s cubic-bezier(.18,.78,.22,1)}
+html[dir="rtl"] .skill-meter-fill{left:auto;right:0}
+.skill-meter-value{position:absolute;inset-block-start:50%;inset-inline-end:7px;transform:translateY(-50%);z-index:2;color:var(--text);font-size:.58rem;line-height:1;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card{min-height:90px;display:flex;align-items:center;gap:11px;padding:14px}
+.tool-card .skill-logo-box{width:48px;height:48px;flex-basis:48px}
+.tool-card strong{position:relative;z-index:1}
+.tool-card-arrow{margin-inline-start:auto;color:var(--accent);opacity:.55;transition:transform .25s,opacity .25s}
+.tool-card:hover .tool-card-arrow{opacity:1;transform:translate(3px,-3px)}
+.soft-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.soft-skill-card{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--border);border-radius:15px;background:var(--surface);transition:transform .3s,border-color .3s,box-shadow .3s}
+.soft-skill-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--card-lift)}
+.soft-skill-icon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:rgba(230,96,0,.10);color:var(--accent);display:grid;place-items:center;font-size:1.2rem}
+.soft-skill-card h4{font-size:.82rem;margin:0 0 3px}.soft-skill-card p{margin:0;color:var(--muted);font-size:.7rem;line-height:1.6}
+.language-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.language-card{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--surface);transition:transform .28s,border-color .28s,box-shadow .28s}
+.language-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--card-lift)}
+.language-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:13px;background:rgba(230,96,0,.06);overflow:hidden;flex:0 0 47px}
+.language-icon img{width:100%;height:100%;object-fit:contain;padding:4px}
+.language-info{display:flex;flex-direction:column;gap:3px}.language-info strong{font-size:.83rem}.language-info small{font-size:.67rem;color:var(--accent);font-weight:700}
+.skills-note{font-size:.72rem;color:var(--muted);margin-top:20px}
+
+.soft-skill-logo{width:25px;height:25px;object-fit:contain;display:block}
+
+/* Transparent official marks: keep each logo clean, without a white tile or baked-in matte. */
+.skill-logo-box,.pro-tech-tile .tech-logo,.pro-skill-logo,.pro-mini-logo,.pro-tag-logo,.pro-modal-logo{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px!important;object-fit:contain;mix-blend-mode:normal}
+.skill-logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* Transparent brand marks and contrast-aware monochrome wordmarks. */
+.skill-logo-box,.skill-logo-box img,.pro-tech-tile .tech-logo,.pro-skill-logo,.pro-mini-logo,.pro-tag-logo,.pro-modal-logo{background:transparent!important;}
+html[data-theme="light"] img[src*="git-and-github"],html[data-theme="light"] img[src*="terminal-cmd"],html[data-theme="light"] img[src*="cmd.webp"]{filter:brightness(0) saturate(100%);}
+html[data-theme="dark"] img[src*="git-and-github"],html[data-theme="dark"] img[src*="terminal-cmd"],html[data-theme="dark"] img[src*="cmd.webp"],html[data-theme="dark"] img[src*="sqlite"]{filter:brightness(0) invert(1);}
+html[data-theme="dark"] img[src*="javascript"]{filter:drop-shadow(0 0 1px rgba(255,255,255,.7));}

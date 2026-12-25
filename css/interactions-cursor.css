@@ -1,0 +1,32 @@
+/* General small interactions */
+.btn,.filter-btn,.icon-btn,.lang-btn,.menu-toggle,.footer-social-icon{position:relative;overflow:hidden}
+.btn:focus-visible,.filter-btn:focus-visible,.footer-social-icon:focus-visible,.project-demo-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+html[dir="rtl"] .project-demo-link:hover,html[dir="rtl"] .text-link:hover{transform:translateX(-4px)}
+html[dir="rtl"] .timeline-card:before{background:linear-gradient(270deg,var(--surface) 0%,color-mix(in srgb,var(--surface) 88%,transparent) 57%,color-mix(in srgb,var(--surface) 65%,transparent) 100%)}
+
+/* Accessible click-to-zoom gallery */
+.project-gallery-item{display:block;width:100%;padding:0;text-align:inherit;cursor:zoom-in}
+.gallery-zoom{position:absolute;inset-inline-end:12px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(13,20,31,.72);color:#fff;font-size:1.2rem;opacity:0;transform:scale(.82);transition:opacity .25s,transform .25s}
+.project-gallery-item:hover .gallery-zoom,.project-gallery-item:focus-visible .gallery-zoom{opacity:1;transform:scale(1)}
+.portfolio-lightbox{position:fixed;inset:0;z-index:2200;display:grid;place-items:center;padding:5vw;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}
+.portfolio-lightbox.is-open{opacity:1;visibility:visible}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(5,9,15,.88);backdrop-filter:blur(10px)}
+.lightbox-figure{position:relative;z-index:1;margin:0;max-width:min(1100px,94vw);max-height:88vh;display:grid;gap:12px;justify-items:center}
+.lightbox-figure img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:14px;box-shadow:0 22px 70px rgba(0,0,0,.38)}
+.lightbox-figure figcaption{color:#f4f7fa;font-size:.78rem;text-align:center}
+.lightbox-close{position:absolute;z-index:2;top:22px;inset-inline-end:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,22,34,.65);color:#fff;font-size:1.7rem;cursor:pointer}
+body.lightbox-open{overflow:hidden}
+.project-gallery-item:focus-visible,.lightbox-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.portfolio-lightbox,.gallery-zoom{transition:none}}
+
+/* Cursor: sharp point plus a compact ring with controlled shadow */
+.custom-cursor-enabled, .custom-cursor-enabled *{cursor:none!important}
+.custom-cursor{position:fixed;z-index:1800;top:0;left:0;pointer-events:none;transform:translate3d(-100px,-100px,0);will-change:transform}
+.cursor-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px rgba(230,96,0,.13),0 0 7px rgba(230,96,0,.45)}
+.cursor-ring{width:30px;height:30px;border:1px solid rgba(230,96,0,.72);border-radius:50%;background:rgba(230,96,0,.035);box-shadow:0 0 0 1px rgba(230,96,0,.08),0 2px 9px rgba(0,0,0,.13),0 0 9px rgba(230,96,0,.12);transform:translate(-12px,-12px);transition:transform .11s ease-out,width .18s,height .18s,background .18s,border-color .18s,box-shadow .18s}
+.cursor-ring.is-hover{width:42px;height:42px;background:rgba(230,96,0,.075);border-color:var(--accent);box-shadow:0 0 0 2px rgba(230,96,0,.10),0 4px 13px rgba(0,0,0,.14),0 0 11px rgba(230,96,0,.14);transform:translate(-18px,-18px)}
+.cursor-ring.is-down{width:24px;height:24px;transform:translate(-9px,-9px);background:rgba(230,96,0,.14)}
+.cursor-dot.is-down{transform:scale(.72)}
+@media(pointer:fine) and (hover:hover){.custom-cursor{display:block}}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.custom-cursor{display:none!important}.custom-cursor-enabled,.custom-cursor-enabled a,.custom-cursor-enabled button{cursor:auto!important}.timeline-item{opacity:1;filter:none;transform:none}}

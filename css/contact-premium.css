@@ -1,0 +1,14 @@
+/* Contact / mini portrait / partial blurred CV preview */
+.contact-grid{grid-template-columns:.95fr 1.05fr;gap:24px;align-items:stretch}
+.contact-profile-panel{padding:25px}
+.contact-profile-head{display:flex;align-items:center;gap:15px;margin-bottom:14px}
+.contact-profile-head img{width:90px;height:90px;object-fit:cover;object-position:center 22%;border-radius:22px;border:2px solid var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.contact-profile-head h2{font-size:1.05rem;margin:2px 0 4px}.contact-profile-head p{font-size:.74rem;color:var(--muted);margin:0}
+.contact-profile-panel .section-kicker{margin-bottom:2px;font-size:.65rem}
+.cv-showcase{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.cv-preview-window{height:260px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.cv-preview-window iframe{width:100%;height:640px;border:0;display:block;transform-origin:top center;pointer-events:none}
+.cv-preview-blur{position:absolute;inset:auto 0 0;height:82px;display:flex;align-items:flex-end;padding:16px 18px;color:#fff;background:linear-gradient(180deg,rgba(18,24,36,0),rgba(18,24,36,.78));backdrop-filter:blur(2px)}
+.cv-preview-blur span{font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.cv-info .section-title{font-size:clamp(1.8rem,3vw,2.7rem)}
+.cv-actions{gap:10px}

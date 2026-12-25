@@ -1,0 +1,5 @@
+/* Header / navigation */
+.site-header{box-shadow:0 8px 28px rgba(0,0,0,.055);backdrop-filter:blur(20px) saturate(130%)}
+.nav-wrap{min-height:82px}
+.nav-links a{border-radius:10px}
+.nav-links a:hover{background:rgba(230,96,0,.055)}

@@ -1,0 +1,103 @@
+/*
+ * MBARK LAHNOUD — Animated ambient background
+ * Fixed behind the interface on every page, theme-aware and lightweight.
+ */
+:root {
+  --soft-glow: rgba(230, 96, 0, .20);
+  --blue-glow: rgba(94, 151, 198, .15);
+  --violet-glow: rgba(117, 103, 166, .075);
+  --card-lift: 0 20px 46px rgba(0, 0, 0, .14);
+}
+
+html[data-theme="light"] {
+  --soft-glow: rgba(204, 85, 0, .15);
+  --blue-glow: rgba(79, 132, 177, .10);
+  --violet-glow: rgba(121, 127, 163, .055);
+  --card-lift: 0 18px 42px rgba(45, 61, 81, .10);
+}
+
+body {
+  background-color: var(--bg);
+  isolation: isolate;
+}
+
+/* Slow-moving multi-colour atmosphere. Canvas adds moving particles and links. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -24%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 12% 18%, var(--soft-glow), transparent 29%),
+    radial-gradient(ellipse at 83% 25%, var(--blue-glow), transparent 27%),
+    radial-gradient(ellipse at 63% 87%, var(--soft-glow), transparent 28%),
+    radial-gradient(ellipse at 40% 57%, var(--violet-glow), transparent 32%),
+    radial-gradient(ellipse at 92% 78%, var(--blue-glow), transparent 24%);
+  background-size: 165% 165%;
+  background-position: 0% 0%;
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+  will-change: background-position, transform;
+}
+
+html[data-theme="light"] body::after {
+  opacity: .38;
+  filter: saturate(.92);
+}
+
+#pro-ambient-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  opacity: .67 !important;
+}
+
+html[data-theme="light"] #pro-ambient-canvas {
+  opacity: .53 !important;
+}
+
+#pro-cursor-glow { display: none !important; }
+.site-shell { position: relative; z-index: 1; }
+
+@keyframes ambient-drift {
+  0% {
+    background-position: 0% 0%;
+    transform: translate3d(-1.5%, -.5%, 0) scale(1);
+  }
+  35% {
+    background-position: 48% 38%;
+    transform: translate3d(1.2%, 1%, 0) scale(1.025);
+  }
+  70% {
+    background-position: 83% 62%;
+    transform: translate3d(-.6%, 1.7%, 0) scale(1.045);
+  }
+  100% {
+    background-position: 100% 100%;
+    transform: translate3d(1%, -.5%, 0) scale(1.02);
+  }
+}
+
+@media (max-width: 700px) {
+  body::after {
+    inset: -15%;
+    opacity: .32;
+    background-size: 190% 190%;
+    animation-duration: 34s;
+  }
+  html[data-theme="light"] body::after { opacity: .27; }
+  #pro-ambient-canvas { opacity: .48 !important; }
+  html[data-theme="light"] #pro-ambient-canvas { opacity: .39 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none !important;
+    transform: none !important;
+  }
+  #pro-ambient-canvas { display: none !important; }
+}
