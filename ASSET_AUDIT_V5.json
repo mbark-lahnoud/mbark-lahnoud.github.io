@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-15",
+  "processed_logo_files": [
+    "assets/images/media/bootstrap.webp",
+    "assets/images/media/cmd.webp",
+    "assets/images/media/compose.webp",
+    "assets/images/media/excel.webp",
+    "assets/images/media/figma.webp",
+    "assets/images/media/firebase.webp",
+    "assets/images/media/github.webp",
+    "assets/images/media/html.webp",
+    "assets/images/media/javascript.webp",
+    "assets/images/media/json.webp",
+    "assets/images/media/kotlin.webp",
+    "assets/images/media/linkedin.webp",
+    "assets/images/media/logo-github.webp",
+    "assets/images/media/memorycardlogo.webp",
+    "assets/images/media/oop.webp",
+    "assets/images/media/react.webp",
+    "assets/images/media/samaktracklogo.webp",
+    "assets/images/media/spacerushlogo.webp",
+    "assets/images/media/vscode.webp",
+    "assets/images/media/word.webp",
+    "assets/images/projects/dev102-memory-logo.webp",
+    "assets/images/projects/samaktrack-logo.webp",
+    "assets/images/projects/spacerush-logo.webp",
+    "assets/images/projects/talo3bat-av11-artwork.webp",
+    "assets/images/technologies/bootstrap.webp",
+    "assets/images/technologies/compose-desktop.webp",
+    "assets/images/technologies/css3.webp",
+    "assets/images/technologies/figma.webp",
+    "assets/images/technologies/firebase.webp",
+    "assets/images/technologies/git-and-github.webp",
+    "assets/images/technologies/html5.webp",
+    "assets/images/technologies/javascript.webp",
+    "assets/images/technologies/json.webp",
+    "assets/images/technologies/kotlin.webp",
+    "assets/images/technologies/microsoft-excel.webp",
+    "assets/images/technologies/microsoft-word.webp",
+    "assets/images/technologies/object-oriented-programming-oop.webp",
+    "assets/images/technologies/python.webp",
+    "assets/images/technologies/react.js.webp",
+    "assets/images/technologies/terminal-cmd.webp",
+    "assets/images/technologies/visual-studio-code.webp",
+    "assets/images/media/gmail.webp",
+    "assets/images/media/ppt.webp"
+  ],
+  "sprint_screenshots": [
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-0.jpg",
+      "source": "Screens of sprints/Sprint0.jpg",
+      "sha256": "8c00cff618ab6faeaae60bde21a171d89aa22c86558cc5c66f09b129190fc785"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-1.jpg",
+      "source": "Screens of sprints/Sprint1.jpg",
+      "sha256": "e2569c02ecc11999f74f00edadede253881a885f2d6abfa796a9f0c9b33f21fd"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-2.jpg",
+      "source": "Screens of sprints/Sprint2.jpg",
+      "sha256": "d5b9fceea5a8f5c426875f0938aa715ba66b3a262612c883aab2d4c15b8e63a5"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-3.jpg",
+      "source": "Screens of sprints/Sprint3.jpg",
+      "sha256": "b005a1adacb2d87e08e7976603c209ccab2b47a8bdc1ef3775d510cd24e4aa45"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-4.jpg",
+      "source": "Screens of sprints/Sprint4.jpg",
+      "sha256": "de03c062b2c37a26957c930bb44297d0e25d1a21a505a37b3a6e29130edf602d"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-5.jpg",
+      "source": "Screens of sprints/Sprint5.jpg",
+      "sha256": "0fec0e9f36ee2594e9b1f52742c113d9cb7eba4e5ba0aefe2f007c88d3a61c39"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-6.jpg",
+      "source": "Screens of sprints/Sprint6.jpg",
+      "sha256": "46276093d7f2ab6feeaf56b1d9b4a4b6603c036a2e09a17dd08b88b3c78cc4ad"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-7.jpg",
+      "source": "Screens of sprints/Sprint7.jpg",
+      "sha256": "d68b5bad5946a855ad9fe5e3a6a1c1e978814fb931a12291dfd7873383593395"
+    },
+    {
+      "file": "assets/images/projects/jeu-de-devinette/sprint-8.jpg",
+      "source": "Screens of sprints/Sprint8.jpg",
+      "sha256": "9ba5156078f512c3b8090987a07a0b47a1d278fd9a733cd901e0abe7565b05ce"
+    }
+  ],
+  "note": "Game screenshots including all Sprint images are not retouched. Only logo assets were processed for flat neutral background removal.",
+  "final_logo_cleanup": [
+    [
+      "assets/images/technologies/microsoft-powerpoint.webp",
+      {
+        "removed_components": [
+          71338
+        ],
+        "ratio": 0.352
+      }
+    ],
+    [
+      "assets/images/technologies/android-studio.webp",
+      {
+        "removed_components": [
+          900026
+        ],
+        "ratio": 0.549
+      }
+    ],
+    [
+      "assets/images/technologies/compose-desktop.webp",
+      "compose-palette-removed"
+    ],
+    [
+      "assets/images/media/compose.webp",
+      "compose-palette-removed"
+    ],
+    [
+      "assets/images/projects/dart-crosswords-logo.webp",
+      "purple-logo-tile-removed"
+    ],
+    [
+      "assets/images/media/dartcrosswordslogo.webp",
+      "purple-logo-tile-removed"
+    ],
+    [
+      "assets/images/media/android-studio-logo.webp",
+      {
+        "removed_components": [
+          900026
+        ],
+        "ratio": 0.549
+      }
+    ]
+  ],
+  "custom_cursor": "Point + anneau sur contenu normal ; curseur main orange assorti au thème sur liens, boutons et cartes interactives ; souris physique uniquement, pointeur natif sur tactile.",
+  "preloader": "Logo personalisé avec variante de thème, progression de 0 à 100 % en 4 secondes maximum, aucun bouton Passer, ne bloque pas le chargement des images, une fois par session d’onglet.",
+  "toolkit_visibility": "competences.html only",
+  "arabic_name": "مبارك لهنود",
+  "social_logo_cleanup": [
+    {
+      "file": "assets/images/media/linkedin.webp",
+      "treatment": "transparent brand-blue LinkedIn mark extracted from source icon"
+    },
+    {
+      "file": "assets/images/media/gmail.webp",
+      "treatment": "transparent accent-orange envelope mark extracted from source icon"
+    },
+    {
+      "file": "assets/images/media/github.webp",
+      "treatment": "white canvas removed; transparent GitHub wordmark and mark retained"
+    },
+    {
+      "file": "assets/images/media/ppt.webp",
+      "treatment": "off-white tile removed; PowerPoint mark retained"
+    }
+  ],
+  "project_screenshots_story": {
+    "dev102-memory-game": "1 supplied screen with dedicated explanation",
+    "dart-crosswords": "1 supplied screen with dedicated explanation",
+    "jeu-de-devinette": "9 unmodified Sprint screenshots, each with its own description",
+    "samaktrack": "3 contextual/concept illustrations with status disclaimers",
+    "talo3bat-av11": "supplied project artwork with Kotlin/Android concept explanation",
+    "spacerush": "4 supplied game screens, each with an explanation"
+  },
+  "revision": "V5",
+  "ambient_background": "Halos CSS animés et canvas de particules/connecteurs en orange et bleu, palettes adaptatives dark/light, respect de prefers-reduced-motion.",
+  "homepage_project_visibility": {
+    "hidden_from_home": [
+      "talo3bat-av11",
+      "spacerush"
+    ],
+    "retained_in_full_catalogue": [
+      "talo3bat-av11",
+      "spacerush"
+    ],
+    "home_visual_showcase_replacement": "samaktrack-device-concept.webp"
+  },
+  "sprint_screenshots_verified_unchanged": true,
+  "cursor_hybrid_input": "Only pointerType=mouse activates the custom cursor; no coarse-pointer media rule hides it, so a mouse remains supported on touch-capable hybrid devices."
+}
